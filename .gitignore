@@ -1,0 +1,24 @@
+# Ignore Python cache and environment
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+
+# Ignore VSCode settings
+.vscode/
+
+# Ignore markdown files
+*.md
+*.env
+
+# Ignore Docker files
+Dockerfile
+docker-compose.yml
+
+# Ignore scripts and prediction artifacts
+ObesiTrack/scripts/
+ObesiTrack/app/prediction/
+
+# Ignore JWT notebook
+jwt.ipynb

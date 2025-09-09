@@ -1,0 +1,24 @@
+# Author: Shared
+# Project dependencies
+fastapi                 # Web framework for building APIs
+uvicorn[standard]       # ASGI server to run FastAPI
+python-dotenv           # Load environment variables from .env file
+sqlalchemy              # ORM for database interaction
+psycopg2-binary         # PostgreSQL driver
+alembic                 # Database migrations
+passlib[bcrypt]         # Password hashing
+python-jose[cryptography] # JWT creation and verification
+pydantic                # Data validation and schema management
+webdriver-manager       # Automatically manage web drivers for Selenium
+scikit-learn            # ML algorithms (TF-IDF, cosine similarity)
+numpy                   # Numerical computations
+pandas                  # Data handling, CSV operations
+joblib                  # Save/load ML models
+python-multipart        # File upload handling
+jinja2                  # HTML templates rendering
+requests                # HTTP requests for scraping or API calls
+pandas
+numpy
+seaborn
+matplotlib
+sklearn

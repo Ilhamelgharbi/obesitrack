@@ -1,0 +1,32 @@
+{% extends 'admin/base.html' %}
+{% set user = user_viewed %}
+{% block content %}
+
+
+
+
+<div class="container-fluid py-2">
+  <div class="row">
+
+    <!-- Profile Card -->
+    {% include 'partials/profile/profile-card.html' %}
+
+    <!-- Edit Modal -->
+
+    {% include 'partials/user/edit-user-modal.html' %}
+        <!-- predictions Section -->
+    {% if user.role.value == 'user' %}
+    <div class="col-12 col-lg-8">
+      <div class="card my-4">
+        <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
+          <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3">
+            <h6 class="text-white text-capitalize ps-3">predictions</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

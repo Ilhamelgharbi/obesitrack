@@ -1,0 +1,23 @@
+  {% include 'partials/ui/header.html' %}
+<body class="g-sidenav-show bg-gray-200">
+
+  <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
+    
+    {% include 'user/includes/navbar.html' %}
+
+    <!-- Page Content -->
+    <div class="container-fluid py-4">
+      {% block content %}{% endblock %}
+    </div>
+
+
+  </main>
+  <!--   Core JS Files   -->
+  <script src="/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/perfect-scrollbar.min.js"></script>
+  <script src="/assets/js/smooth-scrollbar.min.js"></script>
+  
+
+
+</body>
+</html>

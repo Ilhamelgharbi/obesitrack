@@ -1,0 +1,47 @@
+<div class="col-12 col-lg-4">
+  <div class="card my-4 shadow-lg border-0">
+
+    <!-- Card Header -->
+    <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
+      <div class="bg-gradient-dark shadow-dark border-radius-lg pt-4 pb-3 d-flex justify-content-center">
+        <h6 class="text-white text-capitalize mb-0">Profile</h6>
+      </div>
+    </div>
+
+    <!-- Card Body -->
+    <div class="card-body text-center px-4 pb-4">
+      <!-- Avatar -->
+      <img src="/assets/img/team-2.jpg" 
+           class="avatar avatar-xl border-radius-lg shadow-sm mb-3" 
+           alt="{{ user.nom }}">
+
+      <!-- Name & Email -->
+      <h5 class="mb-0">{{ user.nom }}</h5>
+      <p class="text-sm text-secondary mb-2">{{ user.email }}</p>
+
+      <!-- Role Badge -->
+      {% if user.role.value == 'admin' %}
+        <span class="badge bg-gradient-success mb-2">{{ user.role.value|capitalize }}</span>
+      {% else %}
+        <span class="badge bg-gradient-danger mb-2">{{ user.role.value|capitalize }}</span>
+      {% endif %}
+
+      <!-- Status Badge -->
+      <span class="badge {% if user.status.value == 'active' %}bg-gradient-success{% else %}bg-gradient-danger{% endif %} mb-3">
+        {{ user.status.value|capitalize }}
+      </span>
+
+      <!-- Registration Date -->
+      <div class="border-top pt-3 text-start">
+        <p class="mb-2"><strong>Date d'inscription:</strong> {{ user.date_inscription.strftime('%d/%m/%Y') }}</p>
+      </div>
+
+      <!-- Edit Profile Button -->
+      <div class="d-grid mt-3">
+        <button class="btn btn-dark btn-lg" data-bs-toggle="modal" data-bs-target="#editProfileModal{{ user.id }}">
+          Modifier le Profil
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

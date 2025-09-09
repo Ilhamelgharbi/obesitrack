@@ -1,0 +1,86 @@
+<aside class="sidenav navbar navbar-vertical navbar-expand-xs border-radius-xl fixed-start ms-3 bg-gradient-dark my-3" id="sidenav-main">
+  <!-- Sidebar Header -->
+  <div class="sidenav-header">
+    <i class="fas fa-times p-3 cursor-pointer text-white opacity-5 position-absolute end-0 top-0 d-none d-xl-none" id="iconSidenav"></i>
+    <a class="navbar-brand m-0" href="/">
+      <!-- <img src="/assets/img/logo-ct.png" class="navbar-brand-img h-100" alt="main_logo"> -->
+      <span class="ms-1 font-weight-bold text-white">ObesiTrack</span>
+    </a>
+  </div>
+
+  <hr class="horizontal light mt-0 mb-2">
+
+  <!-- Sidebar Navigation -->
+  <div class="collapse navbar-collapse w-auto max-height-vh-100" id="sidenav-collapse-main">
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link text-white {% if request.url.path == '/admin/dashboard' %}active bg-gradient-primary{% endif %}" href="/admin/dashboard">
+          <div class="text-center me-2 d-flex align-items-center justify-content-center">
+            <i class="material-symbols-rounded opacity-10">bar_chart</i>
+          </div>
+          <span class="nav-link-text ms-1">Statistiques</span>
+        </a>
+      </li>
+ <li class="nav-item">
+        <a class="nav-link text-white {% if request.url.path == '/admin/gestion-users' %}active bg-gradient-primary{% endif %}" href="/admin/gestion-users">
+          <div class="text-center me-2 d-flex align-items-center justify-content-center">
+            <i class="material-symbols-rounded opacity-10">table_view</i>
+          </div>
+          <span class="nav-link-text ms-1">All Users</span>
+        </a>
+      </li>
+           <!-- <li class="nav-item">
+        <a class="nav-link text-white {% if request.url.path == '/admin/gestion-livres' %}active bg-gradient-primary{% endif %}" href="/admin/gestion-livres">
+          <div class="text-center me-2 d-flex align-items-center justify-content-center">
+            <i class="material-symbols-rounded opacity-10">book</i>
+          </div>
+          <span class="nav-link-text ms-1">All Livers</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white {% if request.url.path == '/admin/reservations' %}active bg-gradient-primary{% endif %}" href="/admin/reservations">
+          <div class="text-center me-2 d-flex align-items-center justify-content-center">
+            <i class="material-symbols-rounded opacity-10">event</i>
+          </div>
+          <span class="nav-link-text ms-1">Reservations</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white {% if request.url.path == '/admin/emprunts' %}active bg-gradient-primary{% endif %}" href="/admin/emprunts">
+          <div class="text-center me-2 d-flex align-items-center justify-content-center">
+            <i class="material-symbols-rounded opacity-10">book</i>
+          </div>
+          <span class="nav-link-text ms-1">Emprunts</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white {% if request.url.path == '/admin/historique' %}active bg-gradient-primary{% endif %}" href="/admin/historique">
+          <div class="text-center me-2 d-flex align-items-center justify-content-center">
+            <i class="material-symbols-rounded opacity-10"></i>
+          </div>
+          <span class="nav-link-text ms-1">historiques des emprunts</span>
+        </a>
+      </li> -->
+            <li class="nav-item mt-3">
+        <h6 class="ps-4 ms-2 text-uppercase text-xs text-white font-weight-bolder opacity-5">Account pages</h6>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white {% if request.url.path == '/admin/profile' %}active bg-gradient-primary{% endif %}" href="/admin/profile">
+          <i class="material-symbols-rounded opacity-5">person</i>
+          <span class="nav-link-text ms-1">Profile</span>
+        </a>
+      </li>
+    </ul>
+
+  </div>
+
+  <!-- Sidebar Footer -->
+  <div class="sidenav-footer position-absolute w-100 bottom-0">
+    <div class="mx-3">
+      <form method="post" action="/logout-form">
+        <input type="hidden" name="refresh_token" value="{{ request.cookies.get('refresh_token') }}">
+        <button type="submit" class="btn bg-gradient-primary w-100 font-weight-bold">Logout</button>
+      </form>
+    </div>
+  </div>
+</aside>

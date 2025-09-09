@@ -1,0 +1,183 @@
+{% extends 'admin/base.html' %}
+{% block content %}
+<div class="container-fluid py-2">
+
+  <!-- Dashboard Header -->
+  <div class="row ms-3 mb-4">
+    <h3 class="mb-0 h4 font-weight-bolder">Dashboard Bibliothèque</h3>
+    <p class="mb-0 text-muted">Surveillez les adhérents, livres et réservations.</p>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="row">
+    {% for card in [
+      {'title':'Adhérents actifs', 'value': stats.adherents.active, 'icon':'person','link':'/admin/gestion-adherents','color':'bg-gradient-primary'},
+      {'title':'Livres empruntés', 'value': stats.reservations.borrowed, 'icon':'menu_book','link':'/admin/emprunts','color':'bg-gradient-success'},
+      {'title':'Livres en retard', 'value': stats.retards, 'icon':'schedule','link':'/admin/emprunts','color':'bg-gradient-warning'},
+      {'title':'Nouveaux adhérents', 'value': stats.new_users|length, 'icon':'person_add','link':'/admin/gestion-adherents','color':'bg-gradient-info'}
+    ] %}
+    <div class="col-xl-3 col-sm-6 mb-4">
+      <a href="{{ card.link }}" class="text-decoration-none">
+        <div class="card shadow-sm border-0 hover-shadow p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <p class="text-sm mb-1 text-muted">{{ card.title }}</p>
+              <h4>{{ card.value }}</h4>
+            </div>
+            <div class="icon {{ card.color }} text-white text-center rounded-circle d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+              <i class="material-symbols-rounded fs-3">{{ card.icon }}</i>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Charts -->
+  <div class="row mt-4">
+    <div class="col-lg-6 col-12 mb-4">
+      <div class="card shadow-sm p-3" style="height: 350px;">
+        <h6 class="mb-3">Top 5 livres empruntés</h6>
+        <canvas id="topLivresChart" style="height:280px;"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6 col-12 mb-4">
+      <div class="card shadow-sm p-3 d-flex flex-column align-items-center justify-content-center" style="height: 350px;">
+        <h6 class="mb-3">Taux de disponibilité global</h6>
+        <canvas id="tauxDisponibiliteChart" style="max-height:250px; max-width:250px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity: Users, Reservations, Books -->
+  <div class="row mt-4">
+<!-- Recent Users -->
+<div class="col-lg-4 col-12 mb-4">
+  <div class="card shadow-sm p-3">
+    <h6 class="mb-3">Derniers adhérents inscrits</h6>
+    <ul class="list-group list-group-flush">
+      {% for u in stats.new_users %}
+      <li class="list-group-item d-flex align-items-center">
+        <!-- Profile Picture -->
+        <div>
+          <a href="/admin/adherents/{{ u.id }}">
+            <img src="{{ u.profile_picture if u.profile_picture else '../assets/img/team-2.jpg' }}" 
+                 class="avatar avatar-sm me-3 border-radius-lg" alt="{{ u.name }}">
+          </a>
+        </div>
+        <!-- Name & Email -->
+        <div class="d-flex flex-column justify-content-center">
+          <a href="/admin/adherents/{{ u.id }}" class="text-sm text-dark text-decoration-none fw-medium">
+            {{ u.name }}
+          </a>
+          <p class="text-xs text-secondary mb-0">{{ u.email }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+
+<!-- Recent Reservations -->
+<div class="col-lg-4 col-12 mb-4">
+  <div class="card shadow-sm p-3">
+    <h6 class="mb-3">Dernières réservations</h6>
+    <ul class="list-group list-group-flush">
+      {% for r in stats.recent_reservations %}
+      <li class="list-group-item d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+          <!-- Book Image -->
+          <a href="/admin/livres/{{ r.livre_id }}">
+            <img src="{{ r.livre_image if r.livre_image else '../assets/img/book-cover.jfif' }}" 
+                 class="me-2 border-radius-lg" width="40" height="50" alt="Book">
+          </a>
+
+          <!-- Adhérent Profile & Name -->
+          <a href="/admin/adherents/{{ r.adherent_id }}">
+            <img src="{{ r.adherent_profile if r.adherent_profile else '../assets/img/team-2.jpg' }}" 
+                 class="rounded-circle me-2" width="40" height="40" alt="Profile">
+          </a>
+
+          <div class="d-flex flex-column">
+            <a href="/admin/reservations/{{ r.id }}" class="text-decoration-none fw-medium">{{ r.livre_titre }}</a>
+            <div class="text-muted small">{{ r.adherent_name }}</div>
+          </div>
+        </div>
+
+        <!-- Status Badge -->
+        <span class="badge rounded-pill"
+              style="
+                {% if r.status == 'accepted' %}background-color:#D4EDDA; color:#28A745;
+                {% elif r.status == 'pending' %}background-color:#FFF3CD; color:#856404;
+                {% elif r.status == 'rejected' %}background-color:#F8D7DA; color:#C82333;
+                {% endif %}">
+          {{ r.status }}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+
+    <!-- Recently Added Books -->
+    <div class="col-lg-4 col-12 mb-4">
+      <div class="card shadow-sm p-3">
+        <h6 class="mb-3">Livres récemment ajoutés</h6>
+        <ul class="list-group list-group-flush">
+          {% for l in stats.recent_livres %}
+          <li class="list-group-item d-flex align-items-center">
+            <img src="{{ l.image if l.image else '../assets/img/book-cover.jfif' }}" 
+                 class="me-2" width="40" height="50" alt="Book">
+            <a href="/admin/livres/{{ l.id }}" class="text-decoration-none">{{ l.titre }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Chart.js Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const topLivresCtx = document.getElementById('topLivresChart').getContext('2d');
+  new Chart(topLivresCtx, {
+    type: 'bar',
+    data: {
+      labels: {{ stats.top5_livres | map(attribute='titre') | list | safe }},
+      datasets: [{
+        label: 'Emprunts',
+        data: {{ stats.top5_livres | map(attribute='emprunts') | list | safe }},
+        backgroundColor: 'rgba(54, 162, 235, 0.6)'
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+  });
+
+  const tauxCtx = document.getElementById('tauxDisponibiliteChart').getContext('2d');
+  new Chart(tauxCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Disponible', 'Emprunté'],
+      datasets: [{
+        data: [{{ stats.taux_dispo }}, {{ 100 - stats.taux_dispo }}],
+        backgroundColor: ['rgba(75, 192, 192, 0.6)', 'rgba(255, 99, 132, 0.6)'],
+        cutout: '70%'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: { enabled: true },
+        doughnutlabel: { display: true } // for potential future plugin
+      }
+    }
+  });
+</script>
+{% endblock %}
